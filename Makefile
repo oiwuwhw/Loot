@@ -10,7 +10,8 @@ STRIP_SYMBOLS := 1
 CXXFLAGS := -std=c++20 -arch arm64 -isysroot $(SDK) -miphoneos-version-min=14.0 \
             -O2 -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -I.
 LDFLAGS  := -dynamiclib -arch arm64 -isysroot $(SDK) -miphoneos-version-min=14.0 \
-            -install_name @rpath/$(NAME).dylib -framework Foundation -framework UIKit -framework QuartzCore
+                       -install_name @rpath/$(NAME).dylib -framework Foundation -framework UIKit -framework QuartzCore \
+            -framework CoreGraphics
 
 OBJS := build/Entry.o build/MachoImage.o build/MachVM.o build/MemScanner.o build/PatternScan.o build/Security.o build/UI.o
 
