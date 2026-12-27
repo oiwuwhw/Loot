@@ -31,9 +31,9 @@ std::vector<Region> EnumerateRegions();
 bool ReadMemory(uintptr_t address, size_t size, std::vector<uint8_t>& out);
 
 // Writes `data` to `address`. If the containing region is not currently writable, this first tries
-// mach_vm_protect to add write permission (restoring the original permission afterwards), the same
-// thing a debugger does to patch a constant data page. False if the region can't be found, can't be
-// made writable, or the write itself fails.
+// to add write permission (restoring the original permission afterwards), the same thing a debugger
+// does to patch a constant data page. False if the region can't be found, can't be made writable, or
+// the write itself fails.
 bool WriteMemory(uintptr_t address, const std::vector<uint8_t>& data);
 
 }  // namespace machvm
